@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAY KITCHEN — Spesialis Nasi Bakmoy & Masakan Rumahan Autentik</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fraunces untuk nuansa kuliner hangat dan modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        kecap: {
+                            50: '#fdf8f3',
+                            100: '#faeee1',
+                            200: '#f4d9be',
+                            300: '#ecbd92',
+                            400: '#e2985f',
+                            500: '#d97a38',
+                            600: '#c85f28',
+                            700: '#a64821',
+                            800: '#853a20',
+                            900: '#4a1e10',
+                            950: '#2c1008',
+                        },
+                        krem: '#FFFBF5',
+                        gofood: '#00AA13',
+                        grabfood: '#00B14F'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-krem text-kecap-950 font-sans antialiased selection:bg-kecap-200 selection:text-kecap-900">
+
+    <!-- Toast Notification Container (Pengganti alert) -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-krem/90 backdrop-blur-md border-b border-kecap-200/70 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-kecap-700 to-kecap-900 text-amber-100 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <!-- Mangkuk Bakmoy SVG Icon -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v3M8 3v2M16 3v2"/>
+                        <path d="M3 11h18a1 1 0 0 1 1 1 9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9 1 1 0 0 1 1-1Z"/>
+                        <path d="M7 21h10"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif font-extrabold text-xl sm:text-2xl tracking-tight text-kecap-900 block leading-none">MAY KITCHEN</span>
+                    <span class="text-[11px] sm:text-xs font-medium text-kecap-600 tracking-wide">Spesialis Nasi Bakmoy</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-kecap-800">
+                <a href="#home" class="hover:text-kecap-600 transition-colors">Home & Lokasi</a>
+                <a href="#keunggulan" class="hover:text-kecap-600 transition-colors">Kenapa Kami</a>
+                <a href="#menu" class="hover:text-kecap-600 transition-colors">Daftar Menu</a>
+                <a href="#pesan-online" class="hover:text-kecap-600 transition-colors">GoFood & GrabFood</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 bg-kecap-900 hover:bg-kecap-800 text-amber-50 px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-amber-300"></i>
+                    <span class="hidden sm:inline">Pesanan</span>
+                    <span id="nav-cart-count" class="bg-amber-400 text-kecap-950 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 bg-gradient-to-b from-kecap-100/70 via-krem to-krem">
+        <!-- Decorative Background Blobs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-40 -left-24 w-72 h-72 bg-kecap-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Badge GoFood & GrabFood -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white border border-kecap-200 px-3.5 py-1.5 rounded-full shadow-sm mb-6">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-kecap-900">Tersedia di</span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-[#00AA13]/10 text-[#00AA13]">GoFood</span>
+                        <span class="text-xs text-kecap-400">&</span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-[#00B14F]/10 text-[#00B14F]">GrabFood</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-kecap-950 leading-[1.12] tracking-tight mb-5">
+                        Hangatnya <span class="text-transparent bg-clip-text bg-gradient-to-r from-kecap-700 to-amber-600">Nasi Bakmoy</span> Autentik Khas Rumahan
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-kecap-800/85 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Perpaduan nasi hangat pulen, potongan ayam berbumbu kecap manis gurih yang meresap sempurna, tahu lembut, telur pindang, serta siraman kuah kaldu bening nan segar. Nikmat, higienis, dan ramah di kantong!
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-kecap-900 hover:bg-kecap-800 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-kecap-900/20 transition-all hover:-translate-y-0.5">
+                            <span>Lihat Menu & Harga</span>
+                            <i data-lucide="arrow-down-right" class="w-5 h-5 text-amber-300"></i>
+                        </a>
+                        <button onclick="openDeliveryModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-kecap-50 text-kecap-900 border-2 border-kecap-200 font-bold px-6 py-3.5 rounded-2xl transition-all hover:border-kecap-400">
+                            <i data-lucide="bike" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Pesan via GoFood / GrabFood</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Location Link on Hero -->
+                    <div class="mt-4 flex items-center justify-center lg:justify-start">
+                        <a href="#lokasi-maps" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-kecap-700 hover:text-kecap-950 transition-colors">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-red-600 shrink-0"></i>
+                            <span>Tambak Bayan, Caturtunggal, Depok, Sleman — <span class="underline">Lihat Peta di Bawah</span></span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Price Highlight -->
+                    <div class="mt-7 pt-6 border-t border-kecap-200/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
+                        <div>
+                            <p class="text-xs text-kecap-600 font-medium">Minuman Segar</p>
+                            <p class="font-serif font-bold text-lg sm:text-xl text-kecap-900">Mulai 2rb</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Illustration Card (Custom Aesthetic Culinary Bowl Art) -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Main Card -->
+                        <div class="bg-gradient-to-br from-kecap-900 via-kecap-800 to-amber-900 rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-amber-400/20 relative overflow-hidden">
+                            <!-- Decorative Pattern -->
+                            <div class="absolute top-0 right-0 w-40 h-40 bg-amber-400/10 rounded-full -mr-16 -mt-16"></div>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-amber-400 text-kecap-950 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                                    ★ Menu Andalan
+                                </span>
+                                <span class="text-amber-200 text-sm font-semibold">Best Seller</span>
+                            </div>
+
+                            <!-- Custom SVG Illustration of Nasi Bakmoy Bowl -->
+                            <div class="my-4 flex justify-center">
+                                <svg class="w-56 h-48 sm:w-64 sm:h-52 drop-shadow-xl" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Steam lines -->
+                                    <path d="M95 35C95 25 105 25 105 15" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                                    <path d="M130 30C130 18 140 18 140 8" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+                                    <path d="M165 35C165 25 175 25 175 15" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                                    
+                                    <!-- Chopsticks -->
+                                    <line x1="160" y1="42" x2="235" y2="20" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+                                    <line x1="165" y1="50" x2="238" y2="33" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+
+                                    <!-- Broth & Rice Mound -->
+                                    <ellipse cx="130" cy="105" rx="92" ry="34" fill="#D97706"/>
+                                    <path d="M62 103C72 72 188 72 198 103" fill="#FFFBEB"/>
+                                    
+                                    <!-- Ayam Kecap & Tahu Cubes -->
+                                    <rect x="85" y="82" width="22" height="16" rx="5" fill="#78350F"/>
+                                    <rect x="112" y="76" width="24" height="17" rx="5" fill="#92400E"/>
+                                    <rect x="140" y="84" width="20" height="15" rx="5" fill="#B45309"/>
+                                    <rect x="98" y="96" width="20" height="14" rx="4" fill="#FDE68A"/>
+                                    <rect x="125" y="95" width="22" height="14" rx="4" fill="#78350F"/>
+
+                                    <!-- Telur Kecap Half -->
+                                    <ellipse cx="166" cy="98" rx="18" ry="12" transform="rotate(-12 166 98)" fill="#92400E"/>
+                                    <ellipse cx="166" cy="98" rx="14" ry="9" transform="rotate(-12 166 98)" fill="#FEF3C7"/>
+                                    <circle cx="165" cy="98" r="6" fill="#F59E0B"/>
+
+                                    <!-- Daun Bawang & Bawang Goreng Garnish -->
+                                    <circle cx="110" cy="88" r="3" fill="#10B981"/>
+                                    <circle cx="134" cy="84" r="3" fill="#10B981"/>
+                                    <circle cx="148" cy="96" r="2.5" fill="#10B981"/>
+                                    <circle cx="122" cy="91" r="2.5" fill="#FBBF24"/>
+
+                                    <!-- Kerupuk Udang on the side -->
+                                    <path d="M52 92C44 76 64 64 78 78C86 86 72 102 52 92Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+
+                                    <!-- Ceramic Bowl Body -->
+                                    <path d="M34 105C34 156 76 184 130 184C184 184 226 156 226 105H34Z" fill="#FFFBF5"/>
+                                    <path d="M34 105H226C226 113 184 120 130 120C76 120 34 113 34 105Z" fill="#FDE68A"/>
+                                    <!-- Bowl Decorative Rim Line -->
+                                    <path d="M44 125C75 133 185 133 216 125" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Bowl Base -->
+                                    <path d="M96 182H164L158 194H102L96 182Z" fill="#E7E5E4"/>
+                                </svg>
+                            </div>
+
+                            <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-serif font-bold text-lg text-amber-100">Nasi Bakmoy Ayam + Telur</h3>
+                                        <p class="text-xs text-amber-200/80 mt-0.5">Komplit dengan kuah kaldu gurih & sambal mantap</p>
+                                    </div>
+                                    <span class="font-bold text-lg text-amber-300 whitespace-nowrap">Rp 17.500</span>
+                                </div>
+                                <button onclick="addToCartById('bakmoy-telur')" class="mt-3 w-full bg-amber-400 hover:bg-amber-300 text-kecap-950 font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition-colors">
+                                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                    <span>Tambah ke Estimasi Pesanan</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div class="hidden sm:flex items-center gap-3 bg-white rounded-2xl p-3.5 shadow-xl border border-kecap-100 absolute -bottom-5 -left-6">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-kecap-950">Siap Antar Cepat</p>
+                                <p class="text-[11px] text-kecap-600">Cari "MAY KITCHEN" di App</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Maps Embedded Card di Tab Home -->
+            <div id="lokasi-maps" class="mt-14 sm:mt-20 bg-white rounded-3xl p-5 sm:p-7 border border-kecap-200/80 shadow-xl">
+                <div class="grid lg:grid-cols-12 gap-6 items-center">
+                    <!-- Detail Alamat & Tombol Aksi -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-red-50 text-red-700 border border-red-100 px-3 py-1 rounded-full text-xs font-bold">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span>Lokasi Kedai MAY KITCHEN</span>
+                        </div>
+
+                        <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-kecap-950 leading-tight">
+                            Mampir Langsung atau Ambil Pesanan di Tempat
+                        </h2>
+
+                        <div class="bg-kecap-50/90 rounded-2xl p-4 border border-kecap-200/70">
+                            <p class="text-xs font-bold uppercase tracking-wider text-kecap-500 mb-1">Alamat Lengkap</p>
+                            <p id="store-address-text" class="text-sm sm:text-base font-semibold text-kecap-950 leading-relaxed">
+                                Jl. Yadara IV/20, Tambak Bayan, Caturtunggal, Kec. Depok, Kab. Sleman, Daerah Istimewa Yogyakarta, 55281
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Yadara+IV%2F20%2C+Tambak+Bayan%2C+Caturtunggal%2C+Kec.+Depok%2C+Kab.+Sleman%2C+Daerah+Istimewa+Yogyakarta+55281" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-kecap-900 hover:bg-kecap-800 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition-all">
+                                <i data-lucide="navigation" class="w-4 h-4 text-amber-300"></i>
+                                <span>Buka di Google Maps</span>
+                            </a>
+                            <button onclick="copyStoreAddress()" class="inline-flex items-center justify-center gap-2 bg-kecap-100 hover:bg-kecap-200 text-kecap-900 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>Salin Alamat</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Google Maps Iframe -->
+                    <div class="lg:col-span-7">
+                        <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden border border-kecap-200 shadow-inner bg-kecap-100">
+                            <iframe 
+                                title="Peta Lokasi MAY KITCHEN - Jl. Yadara IV/20, Tambak Bayan, Sleman"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=Jl.%20Yadara%20IV%2F20,%20Tambak%20Bayan,%20Caturtunggal,%20Kec.%20Depok,%20Kab.%20Sleman,%20Daerah%20Istimewa%20Yogyakarta,%2055281&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Section -->
+    <section id="keunggulan" class="py-12 sm:py-16 bg-white border-y border-kecap-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-5 rounded-2xl bg-kecap-50/70 border border-kecap-100">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-kecap-800 flex items-center justify-center mb-3.5">
+                        <i data-lucide="soup" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-kecap-950 text-base mb-1">Kaldu Gurih & Meresap</h3>
+                    <p class="text-sm text-kecap-700 leading-relaxed">Dimasak perlahan dengan rempah pilihan sehingga bumbu kecap ayam meresap hingga ke dalam.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-kecap-50/70 border border-kecap-100">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-kecap-800 flex items-center justify-center mb-3.5">
+                        <i data-lucide="wallet" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-kecap-950 text-base mb-1">Harga Ramah Kantong</h3>
+                    <p class="text-sm text-kecap-700 leading-relaxed">Menu utama mengenyangkan mulai dari Rp 12.500 dan aneka pelengkap mulai Rp 2.000 saja.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-kecap-50/70 border border-kecap-100">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-kecap-800 flex items-center justify-center mb-3.5">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-kecap-950 text-base mb-1">Fresh Setiap Hari</h3>
+                    <p class="text-sm text-kecap-700 leading-relaxed">Bahan-bahan segar pilihan yang diolah higienis setiap hari untuk menjaga kualitas rasa terbaik.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3.5">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-kecap-950 text-base mb-1">Praktis GoFood & GrabFood</h3>
+                    <p class="text-sm text-kecap-700 leading-relaxed">Mager keluar rumah? Langsung pesan menu favoritmu melalui aplikasi GoFood & GrabFood.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-kecap-600 bg-kecap-100 px-3 py-1 rounded-full">Daftar Menu Lengkap</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-kecap-950 mt-3 mb-3">Pilihan Sajian MAY KITCHEN</h2>
+                <p class="text-sm sm:text-base text-kecap-700">
+                    Klik tombol <span class="font-semibold text-kecap-900">+ Tambah</span> untuk menghitung estimasi total belanja Anda sebelum memesan!
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs & Search -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 bg-white p-3 rounded-2xl border border-kecap-200/80 shadow-sm">
+                <div class="flex flex-wrap items-center justify-center gap-1.5 w-full md:w-auto" id="category-tabs">
+                    <button data-category="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold transition-all bg-kecap-900 text-white">
+                        Semua Menu
+                    </button>
+                    <button data-category="utama" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-kecap-700 hover:bg-kecap-100">
+                        Menu Utama
+                    </button>
+                    <button data-category="pelengkap" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-kecap-700 hover:bg-kecap-100">
+                        Lauk & Pelengkap
+                    </button>
+                    <button data-category="minuman" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-kecap-700 hover:bg-kecap-100">
+                        Minuman
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-64">
+                    <i data-lucide="search" class="w-4 h-4 text-kecap-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="menu-search" placeholder="Cari bakmoy, timlo, milo..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-kecap-50 border border-kecap-200 text-sm text-kecap-900 placeholder-kecap-400 focus:outline-none focus:ring-2 focus:ring-kecap-500">
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Menu cards rendered dynamically via JS -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-search" class="hidden text-center py-12 bg-white rounded-3xl border border-kecap-100">
+                <p class="text-kecap-600 font-medium">Menu yang Anda cari tidak ditemukan.</p>
+                <button onclick="resetFilter()" class="mt-3 text-sm font-bold text-kecap-900 underline">Tampilkan semua menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GoFood & GrabFood Promo Banner Section -->
+    <section id="pesan-online" class="py-12 sm:py-20 bg-kecap-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#FBBF24 1px, transparent 1px); background-size: 24px 24px;"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="bg-gradient-to-br from-kecap-900 to-kecap-800 rounded-3xl p-7 sm:p-12 border border-amber-500/20 shadow-2xl">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7 text-center md:text-left">
+                        <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                            Pesan Antar Online
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
+                            Lapar? Pesan <span class="text-amber-300">MAY KITCHEN</span> Sekarang Juga!
+                        </h2>
+                        <p class="text-kecap-200 text-sm sm:text-base leading-relaxed mb-6">
+                            Sudah tersedia di layanan pesan antar favorit Anda. Cukup buka aplikasi <strong>GoFood</strong> atau <strong>GrabFood</strong>, ketik <span class="bg-white/10 text-amber-200 font-bold px-2 py-0.5 rounded">MAY KITCHEN</span> di kolom pencarian, dan nikmati hangatnya Nasi Bakmoy di rumah atau kantor!
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-3.5 justify-center md:justify-start">
+                            <button onclick="openDeliveryModal('GoFood')" class="flex items-center justify-center gap-2.5 bg-[#00AA13] hover:bg-[#009611] text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all active:scale-95">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                <span>Order via GoFood</span>
+                            </button>
+                            <button onclick="openDeliveryModal('GrabFood')" class="flex items-center justify-center gap-2.5 bg-[#00B14F] hover:bg-[#009c45] text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all active:scale-95">
+                                <i data-lucide="utensils" class="w-5 h-5"></i>
+                                <span>Order via GrabFood</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5">
+                        <div class="bg-krem text-kecap-950 rounded-2xl p-5 shadow-xl">
+                            <div class="flex items-center gap-2 text-xs font-bold text-kecap-600 uppercase tracking-wider mb-3">
+                                <i data-lucide="info" class="w-4 h-4 text-kecap-700"></i>
+                                <span>Cara Cepat Memesan</span>
+                            </div>
+                            <ol class="space-y-3 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-kecap-900 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <span>Pilih menu di website ini untuk menghitung total estimasi belanja Anda.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-kecap-900 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <span>Buka aplikasi <strong>GoFood</strong> atau <strong>GrabFood</strong> di HP Anda.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-kecap-900 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <span>Cari restoran <strong>"MAY KITCHEN"</strong> dan masukkan menu pilihan Anda.</span>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-kecap-950 text-kecap-300 border-t border-kecap-900 pt-10 pb-24 sm:pb-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <span class="font-serif font-extrabold text-xl text-white">MAY KITCHEN</span>
+                <p class="text-xs text-kecap-400 mt-1">Spesialis Nasi Bakmoy, Timlo, Sup Rambutan & Aneka Masakan Ayam.</p>
+                <p class="text-xs text-kecap-400 mt-1">Jl. Yadara IV/20, Tambak Bayan, Caturtunggal, Kec. Depok, Kab. Sleman, DIY 55281</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-semibold">
+                <span class="px-3 py-1.5 rounded-full bg-[#00AA13]/20 text-[#4ade80] border border-[#00AA13]/30">✓ GoFood Ready</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#00B14F]/20 text-[#4ade80] border border-[#00B14F]/30">✓ GrabFood Ready</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Bottom Cart Bar (Muncul otomatis jika ada item di keranjang) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-40 max-w-xl mx-auto translate-y-28 opacity-0 pointer-events-none transition-all duration-300">
+        <button onclick="toggleCartDrawer(true)" class="w-full bg-kecap-900 hover:bg-kecap-800 text-white p-4 rounded-2xl shadow-2xl border border-amber-400/30 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-kecap-950 font-extrabold flex items-center justify-center" id="floating-count">
+                    0
+                </div>
+                <div class="text-left">
+                    <p class="text-xs text-amber-200 font-medium">Estimasi Total Pesanan</p>
+                    <p class="font-bold text-base sm:text-lg text-white" id="floating-total">Rp 0</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 bg-amber-400 text-kecap-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl">
+                <span>Lihat Rincian</span>
+                <i data-lucide="chevron-up" class="w-4 h-4"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- Cart / Order Calculator Drawer Modal -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-krem shadow-2xl flex flex-col">
+            <!-- Header -->
+            <div class="p-5 bg-white border-b border-kecap-200 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif font-extrabold text-xl text-kecap-950">Kalkulator Pesanan</h3>
+                    <p class="text-xs text-kecap-600">Hitung estimasi belanja di MAY KITCHEN</p>
+                </div>
+                <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-kecap-100 hover:bg-kecap-200 text-kecap-900 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="p-5 bg-white border-t border-kecap-200 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-kecap-700">Total Estimasi</span>
+                    <span id="drawer-total-price" class="font-serif font-extrabold text-2xl text-kecap-950">Rp 0</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="copyOrderSummary()" class="flex items-center justify-center gap-2 bg-kecap-100 hover:bg-kecap-200 text-kecap-900 font-bold py-3 px-4 rounded-xl text-sm transition-colors">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Salin Daftar</span>
+                    </button>
+                    <button onclick="openDeliveryModal()" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition-colors">
+                        <i data-lucide="bike" class="w-4 h-4"></i>
+                        <span>Pesan App</span>
+                    </button>
+                </div>
+
+                <button onclick="clearCart()" id="clear-cart-btn" class="hidden w-full text-center text-xs font-semibold text-red-600 hover:text-red-700 py-1">
+                    Kosongkan Pilihan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Info GoFood & GrabFood -->
+    <div id="delivery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeDeliveryModal()" class="absolute inset-0 bg-black/65 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-kecap-200 text-center">
+            <button onclick="closeDeliveryModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-kecap-100 text-kecap-800 hover:bg-kecap-200">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="bike" class="w-8 h-8"></i>
+            </div>
+
+            <h3 id="delivery-modal-title" class="font-serif font-extrabold text-2xl text-kecap-950 mb-2">
+                Pesan di GoFood & GrabFood
+            </h3>
+            <p class="text-sm text-kecap-700 leading-relaxed mb-5">
+                Buka aplikasi <strong>Gojek (GoFood)</strong> atau <strong>Grab (GrabFood)</strong> di ponsel Anda, lalu ketik nama kedai kami di kolom pencarian:
+            </p>
+
+            <!-- Copyable Store Name Box -->
+            <div class="bg-kecap-50 border-2 border-dashed border-kecap-300 rounded-2xl p-4 mb-5 flex items-center justify-between">
+                <div class="text-left">
+                    <span class="text-[11px] font-bold uppercase text-kecap-500 block">Kata Kunci Pencarian</span>
+                    <span class="font-serif font-extrabold text-xl text-kecap-950 tracking-wide">MAY KITCHEN</span>
+                </div>
+                <button onclick="copyStoreName()" class="bg-kecap-900 hover:bg-kecap-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Salin Nama</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-left text-xs">
+                <div class="p-3 rounded-xl bg-[#00AA13]/10 border border-[#00AA13]/20">
+                    <span class="font-extrabold text-[#00AA13] block text-sm mb-0.5">GoFood</span>
+                    <span class="text-kecap-700">Buka Gojek → Pilih GoFood → Cari "MAY KITCHEN"</span>
+                </div>
+                <div class="p-3 rounded-xl bg-[#00B14F]/10 border border-[#00B14F]/20">
+                    <span class="font-extrabold text-[#00B14F] block text-sm mb-0.5">GrabFood</span>
+                    <span class="text-kecap-700">Buka Grab → Pilih Makanan → Cari "MAY KITCHEN"</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Menu Lengkap MAY KITCHEN
+        const menuData = [
+            // MENU UTAMA
+            {
+                id: 'bakmoy-telur',
+                name: 'Nasi Bakmoy Ayam (Pakai Telur)',
+                price: 17500,
+                category: 'utama',
+                badge: 'Best Seller',
+                desc: 'Nasi putih hangat dengan tumis ayam & tahu kecap gurih, telur pindang kecap, serta kuah kaldu sedap.',
+                icon: 'soup'
+            },
+            {
+                id: 'bakmoy-polos',
+                name: 'Nasi Bakmoy Ayam (Tanpa Telur)',
+                price: 12500,
+                category: 'utama',
+                badge: 'Hemat',
+                desc: 'Porsi nikmat Nasi Bakmoy Ayam kecap gurih manis lengkap dengan tahu lembut dan siraman kuah kaldu.',
+                icon: 'soup'
+            },
+            {
+                id: 'sup-rambutan',
+                name: 'Nasi Sup Rambutan',
+                price: 17500,
+                category: 'utama',
+                badge: 'Favorit',
+                desc: 'Nasi hangat dengan bola-bola ayam berselimut soun renyah dalam kuah kaldu bening segar nan gurih.',
+                icon: 'flame'
+            },
+            {
+                id: 'timlo-ayam',
+                name: 'Nasi Timlo Ayam',
+                price: 20000,
+                category: 'utama',
+                badge: 'Komplit',
+                desc: 'Sajian timlo khas Solo berisi suwiran ayam, sosis solo, telur pindang, ati ampela, dan kuah kaldu bening.',
+                icon: 'utensils'
+            },
+            {
+                id: 'bakso-campur',
+                name: 'Bakso Campur',
+                price: 20000,
+                category: 'utama',
+                badge: null,
+                desc: 'Semangkuk bakso daging kenyal komplit dengan tahu bakso, mie/soun, sayuran, dan kuah kaldu sapi gurih.',
+                icon: 'soup'
+            },
+            {
+                id: 'ayam-lada-hitam',
+                name: 'Nasi Ayam Lada Hitam',
+                price: 15000,
+                category: 'utama',
+                badge: null,
+                desc: 'Potongan ayam fillet empuk dimasak dengan saus lada hitam aromatik hangat dan menggugah selera.',
+                icon: 'flame'
+            },
+            {
+                id: 'ayam-korean-spicy',
+                name: 'Nasi Ayam Korean Spicy',
+                price: 15000,
+                category: 'utama',
+                badge: 'Pedas Manis',
+                desc: 'Ayam crispy berbalut saus pedas manis ala Korea yang kental, gurih, dan bikin nagih.',
+                icon: 'flame'
+            },
+            {
+                id: 'ayam-mentega',
+                name: 'Nasi Ayam Mentega',
+                price: 15000,
+                category: 'utama',
+                badge: null,
+                desc: 'Ayam goreng gurih yang ditumis dengan saus mentega kecap spesial yang harum dan legit.',
+                icon: 'utensils'
+            },
+
+            // LAUK & PELENGKAP
+            {
+                id: 'bakso-goreng',
+                name: 'Bakso Goreng (1 pcs)',
+                price: 5000,
+                category: 'pelengkap',
+                badge: 'Renyah',
+                desc: 'Bakso goreng mekar garing di luar dan lembut gurih di dalam. Cocok untuk teman makan bakmoy!',
+                icon: 'circle-dot'
+            },
+            {
+                id: 'telur-varian',
+                name: 'Telur (Ceplok / Dadar / Kecap)',
+                price: 5000,
+                category: 'pelengkap',
+                badge: 'Pilih Varian',
+                desc: 'Tambahan lauk telur segar dimasak sesuai selera Anda: Ceplok, Dadar, atau Telur Kecap.',
+                icon: 'egg',
+                variants: ['Telur Ceplok', 'Telur Dadar', 'Telur Kecap']
+            },
+            {
+                id: 'emping',
+                name: 'Emping Melinjo',
+                price: 5000,
+                category: 'pelengkap',
+                badge: null,
+                desc: 'Emping melinjo goreng renyah dan gurih sebagai pelengkap sempurna sajian berkuah.',
+                icon: 'disc'
+            },
+            {
+                id: 'kacang-bawang',
+                name: 'Kacang Bawang',
+                price: 3000,
+                category: 'pelengkap',
+                badge: null,
+                desc: 'Kacang tanah goreng gurih dengan irisan bawang putih renyah.',
+                icon: 'sparkles'
+            },
+            {
+                id: 'kerupuk-udang',
+                name: 'Kerupuk Udang',
+                price: 2500,
+                category: 'pelengkap',
+                badge: null,
+                desc: 'Kerupuk udang renyah dengan rasa udang yang terasa pas di setiap gigitan.',
+                icon: 'disc'
+            },
+
+            // MINUMAN
+            {
+                id: 'lemon-tea',
+                name: 'Lemon Tea',
+                price: 5000,
+                category: 'minuman',
+                badge: 'Segar',
+                desc: 'Perpaduan teh pilihan dan perasan lemon segar yang menyegarkan tenggorokan.',
+                icon: 'cup-soda'
+            },
+            {
+                id: 'es-jeruk',
+                name: 'Es Jeruk',
+                price: 5000,
+                category: 'minuman',
+                badge: null,
+                desc: 'Perasan jeruk peras manis asam alami disajikan dingin dengan es batu.',
+                icon: 'cup-soda'
+            },
+            {
+                id: 'es-sirup',
+                name: 'Es Sirup',
+                price: 5000,
+                category: 'minuman',
+                badge: null,
+                desc: 'Minuman es sirup manis dingin yang menyegarkan setelah makan.',
+                icon: 'cup-soda'
+            },
+            {
+                id: 'es-milo',
+                name: 'Es Milo',
+                price: 5000,
+                category: 'minuman',
+                badge: 'Favorit',
+                desc: 'Minuman cokelat malt Milo dingin yang creamy dan manis pas.',
+                icon: 'cup-soda'
+            },
+            {
+                id: 'air-es',
+                name: 'Air Es',
+                price: 2000,
+                category: 'minuman',
+                badge: null,
+                desc: 'Air mineral dingin segar pelepas dahaga.',
+                icon: 'glass-water'
+            }
+        ];
+
+        // State Aplikasi
+        let cart = [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // Format Rupiah
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        // Render Daftar Menu
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const emptyState = document.getElementById('empty-search');
+            
+            const filtered = menuData.filter(item => {
+                const matchCategory = currentCategory === 'all' || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                    item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const categoryLabel = item.category === 'utama' ? 'Menu Utama' : 
+                                      item.category === 'pelengkap' ? 'Lauk & Pelengkap' : 'Minuman';
+                
+                // Cek jika item memiliki varian (seperti Telur)
+                const variantSelectHtml = item.variants ? `
+                    <div class="mt-3">
+                        <label class="text-[11px] font-bold text-kecap-600 block mb-1">Pilih Jenis Telur:</label>
+                        <select id="variant-${item.id}" class="w-full text-xs font-semibold bg-kecap-50 border border-kecap-200 rounded-xl px-3 py-2 text-kecap-900 focus:outline-none focus:border-kecap-500">
+                            ${item.variants.map(v => `<option value="${v}">${v}</option>`).join('')}
+                        </select>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="bg-white rounded-3xl p-5 border border-kecap-200/70 shadow-sm hover:shadow-md hover:border-kecap-300 transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-2xl bg-kecap-100 text-kecap-800 flex items-center justify-center shrink-0 group-hover:bg-kecap-900 group-hover:text-amber-300 transition-colors">
+                                    <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-kecap-50 text-kecap-600 border border-kecap-100">
+                                        ${categoryLabel}
+                                    </span>
+                                    ${item.badge ? `
+                                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                                            ${item.badge}
+                                        </span>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <h3 class="font-serif font-bold text-lg text-kecap-950 leading-snug mb-1.5">
+                                ${item.name}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-kecap-700/85 leading-relaxed">
+                                ${item.desc}
+                            </p>
+                            ${variantSelectHtml}
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-kecap-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-kecap-500 block">Harga</span>
+                                <span class="font-extrabold text-lg text-kecap-950">${formatRupiah(item.price)}</span>
+                            </div>
+                            <button onclick="addToCartById('${item.id}')" class="inline-flex items-center gap-1.5 bg-kecap-900 hover:bg-kecap-700 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition-all">
+                                <i data-lucide="plus" class="w-4 h-4 text-amber-300"></i>
+                                <span>Tambah</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Tambah ke Keranjang
+        function addToCartById(id) {
+            const item = menuData.find(m => m.id === id);
+            if (!item) return;
+
+            let finalName = item.name;
+            let cartKey = item.id;
+
+            if (item.variants) {
+                const selectEl = document.getElementById(`variant-${item.id}`);
+                const selectedVariant = selectEl ? selectEl.value : item.variants[0];
+                finalName = selectedVariant;
+                cartKey = `${item.id}-${selectedVariant}`;
+            }
+
+            const existing = cart.find(c => c.key === cartKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: cartKey,
+                    name: finalName,
+                    price: item.price,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`+1 ${finalName} ditambahkan`);
+        }
+
+        // Ubah Kuantitas Item
+        function updateItemQty(key, delta) {
+            const idx = cart.findIndex(c => c.key === key);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        // Kosongkan Keranjang
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+            showToast('Daftar pesanan dikosongkan');
+        }
+
+        // Perbarui Tampilan Keranjang & Floating Bar
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Nav badge
+            document.getElementById('nav-cart-count').textContent = totalQty;
+
+            // Floating bar
+            const floatingBar = document.getElementById('floating-cart-bar');
+            document.getElementById('floating-count').textContent = totalQty;
+            document.getElementById('floating-total').textContent = formatRupiah(totalPrice);
+
+            if (totalQty > 0) {
+                floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+            } else {
+                floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+            }
+
+            // Drawer items
+            const container = document.getElementById('cart-items-container');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            document.getElementById('drawer-total-price').textContent = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                clearBtn.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-full bg-kecap-100 text-kecap-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-bold text-kecap-900">Belum ada menu dipilih</p>
+                        <p class="text-xs text-kecap-600 mt-1">Pilih menu favorit Anda untuk menghitung estimasi total belanja.</p>
+                    </div>
+                `;
+            } else {
+                clearBtn.classList.remove('hidden');
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white p-3.5 rounded-2xl border border-kecap-200 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-sm text-kecap-950 truncate">${item.name}</h4>
+                            <p class="text-xs text-kecap-600 font-medium">${formatRupiah(item.price)} x ${item.qty}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="updateItemQty('${item.key}', -1)" class="w-7 h-7 rounded-lg bg-kecap-100 hover:bg-kecap-200 text-kecap-900 font-bold flex items-center justify-center">-</button>
+                            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateItemQty('${item.key}', 1)" class="w-7 h-7 rounded-lg bg-kecap-900 hover:bg-kecap-800 text-white font-bold flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        // Toggle Drawer Keranjang
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Modal GoFood / GrabFood
+        function openDeliveryModal(platform = null) {
+            toggleCartDrawer(false);
+            const modal = document.getElementById('delivery-modal');
+            const title = document.getElementById('delivery-modal-title');
+            if (platform) {
+                title.textContent = `Pesan MAY KITCHEN di ${platform}`;
+            } else {
+                title.textContent = `Pesan di GoFood & GrabFood`;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeliveryModal() {
+            const modal = document.getElementById('delivery-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Salin Teks ke Clipboard (Menggunakan fallback execCommand sesuai keamanan iframe)
+        function copyTextToClipboard(text, successMessage) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast('Gagal menyalin teks');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyStoreName() {
+            copyTextToClipboard('MAY KITCHEN', 'Nama kedai "MAY KITCHEN" berhasil disalin!');
+        }
+
+        function copyStoreAddress() {
+            copyTextToClipboard(
+                'Jl. Yadara IV/20, Tambak Bayan, Caturtunggal, Kec. Depok, Kab. Sleman, Daerah Istimewa Yogyakarta, 55281',
+                'Alamat lengkap berhasil disalin!'
+            );
+        }
+
+        function copyOrderSummary() {
+            if (cart.length === 0) {
+                showToast('Pilih menu terlebih dahulu sebelum menyalin!');
+                return;
+            }
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const lines = [
+                'Pesanan MAY KITCHEN:',
+                ...cart.map(i => `- ${i.name} (${i.qty}x) = ${formatRupiah(i.price * i.qty)}`),
+                `Total Estimasi: ${formatRupiah(total)}`
+            ];
+            copyTextToClipboard(lines.join('\n'), 'Rincian pesanan berhasil disalin!');
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-kecap-950 text-amber-50 text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-amber-400/30 flex items-center gap-2 transition-all duration-300 transform translate-x-0';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        // Filter & Search Listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-kecap-900', 'text-white');
+                    b.classList.add('text-kecap-700', 'hover:bg-kecap-100');
+                });
+                btn.classList.add('active', 'bg-kecap-900', 'text-white');
+                btn.classList.remove('text-kecap-700', 'hover:bg-kecap-100');
+                
+                currentCategory = btn.getAttribute('data-category');
+                renderMenu();
+            });
+        });
+
+        document.getElementById('menu-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderMenu();
+        });
+
+        function resetFilter() {
+            searchQuery = '';
+            document.getElementById('menu-search').value = '';
+            document.querySelector('.filter-btn[data-category="all"]').click();
+        }
+
+        // Init saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
